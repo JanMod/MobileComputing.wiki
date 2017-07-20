@@ -4,6 +4,6 @@
 
 **Front-End**
 * Installation
-* Komponente
+* [Komponente](https://github.com/JanMod/MobileComputing/wiki/Controller)
   * Screens
   * Controllers
