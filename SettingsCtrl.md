@@ -1,5 +1,3 @@
-# SettingsCtrl
-
 Dieser Controller sendet an `parkingspotFactory.user` den Radius, welcher vom Nutzer im Screen/Tab `settings.html` geändert werden kann. Beim neu Laden der Applikation wird der Controller aktiviert.
 
 ***
