@@ -1,7 +1,7 @@
 ### Komponente
 
 * # controller
-  * SettingsCtrl
+  * [SettingsCtrl](https://github.com/JanMod/MobileComputing/wiki/SettingsCtrl)
   * listCtrl 
   * MapCtrl
   * NavCtrl
