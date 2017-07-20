@@ -5,7 +5,7 @@
 ## Variablen/Funktionen
 
 * `$http` Modul zur http-Kommunikation
-* `$rootScope` Modul für globale Objekte und ermöglicht vom Factory aus auf Controller Funktionen zu zugreifen.
+* `$rootScope` Modul für globale Objekte und ermöglicht es vom Factory aus auf Controller-Funktionen zu zugreifen.
 ```ruby
 module.factory('parkingspotFactory', function ($http, $rootScope)
 ```
