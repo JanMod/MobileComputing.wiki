@@ -1,0 +1,1 @@
+`parkingspotFactory` beinhaltet alle `http`-Anfragen
