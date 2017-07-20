@@ -1,4 +1,5 @@
-`parkingspotFactory` beinhaltet alle `http`-Anfragen zum Server. Dadurch werden Objektveränderung und Controller-Funktionen auf dieser Factory ausgeführt. Zusätzlich dient die Factory zur Kommunikation zwischen einzelner Controller.
+Da ein Angular Factory ein Singleton ist, bietet es sich an alle Objekte in einer Factory abzuspeichern.
+`parkingspotFactory` beinhaltet alle `http`-Anfragen zum Server. Dadurch werden Objektveränderung und Controller-Funktionen auf dieser Factory ausgeführt. Zusätzlich dient die Factory als eine Schnittstellen zur Kommunikation zwischen Controllern.
 
 ***
 
@@ -59,9 +60,15 @@ Controller können auf `user`zugreifen
 ```
 
 ***
-`getMarkerFromRegion` sendet eine Anfrage an den Server, um die Parkplätze zu bekommen. 
-`getMarkerFromRegion` wird immer dann ausgeführt, wenn sich die GPS-Position ändert, das Screen `map.html` oder `list.html` ausgeführt wird.
+`getMarkerFromRegion` sendet eine Anfrage an den Server, um in der Umgebung liegende Parkplätze zu bekommen. Der Server sendet bei einer erfolgreichen Verarbeitung ein `response`-Array. `response.data' beinhaltet die Parkplätze, die hinzugefügt oder gelöscht werden. Dazu werden die Parkplatz-Objekte bzw. 'response.data.actionFromServer' mit der entsprechender Aktion markiert.
+* Wenn `response.data.actionFromServer === "deleting"`
+  * Dann führe die Funktion aus `MapCrtl.deleteMarker` mit der `response.data_id` als Parameter
+* Wenn `response.data.actionFromServer === "adding"`
+  * Dann ruf die Funktion `MapCtrl.addMarker` mit `response.data` als Parameter
 
+$rootScope.$emit('functionname') feuert ein Event an $rootScope$on('functionname'). Dabei sucht `$emit` abwärts in der `Scope`-Hierarchie.
+
+`getMarkerFromRegion` wird immer dann ausgeführt, wenn sich die GPS-Position oder das Screen `map.html`/ `list.html` ausgeführt wird.
 
 ```ruby
    getMarkerFromRegion: function () {
@@ -69,7 +76,7 @@ Controller können auf `user`zugreifen
         $http({
           method: 'GET',
           url: 'http://localhost:8080/marker',
-          params: { //Übergibt alle _ids der Parkplätze, Radius und die Position des Nutzers
+          params: { /*Übergibt alle _ids der Parkplätze, Radius und die Position des Nutzers*/
             parkingspots: JSON.stringify(_id), 
             radius: user.mapRadius,
             loc: user.loc
@@ -77,12 +84,11 @@ Controller können auf `user`zugreifen
         }).then(function successCallback(response) {
 
           response.data.forEach(function (item) {
-            if (item.actionFromServer == "deleting") {
-              item.actionFromServer = "";
+            if (item.actionFromServer === "deleting") {
               $rootScope.$emit('deleteMarker', item._id);
               console.log("deleting request");
             }
-            else if (item.actionFromServer == "adding") {
+            else if (item.actionFromServer === "adding") {
               console.log("adding request");
               item.actionFromServer = "";
               $rootScope.$emit('addMarker', item);
