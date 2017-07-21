@@ -58,6 +58,7 @@ Der Algorithmus vergleicht die Liste von den `Front-End-Parkplatz-Ids` und dem E
    * 'Parkplatz 3' muss hinzugefügt werden, da im `Front-End-Parkplatz-Ids` keine Übereinstimmung gegeben hat
      * Lösung: Parkplatz 3 mit `actionFromServer = 'adding'` markieren.
 
+```ruby
 compare = function (array1, array2) {
     console.log(array1.length);
     console.log(array1);
