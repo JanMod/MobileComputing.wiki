@@ -99,4 +99,40 @@ $rootScope.$emit('functionname') feuert ein Event an $rootScope$on('functionname
         }, function errorCallback(response) {
           console.log("HTTP: Get all Marker error");
         })
-      }```
+      }
+```
+
+***
+Parkplatz-Konstruktor 
+* `GoogleMap` Google Map Objekte Referenz
+  * `marker` Google Map Marker Objekt
+  * `clickevent` Clickevent vom jeweiligen `GoogleMapMarker` 
+* `type` kein Nutzen aktuell
+* `actionFromServer` Der Server markiert den Parkplatz, ob er hinzugefügt oder gelöscht werden soll. 
+* `name` Name vom Parkplatz
+* `loc` Speichert die Geo-Position im Array
+* `price` Preis 
+* `other` kein Nutzen aktuell
+* `spotMax` die maximale Kapazität 
+* `sporCurrent` kein Nutzen aktuell
+* `time` kein Nutzen aktuell
+```ruby
+  createParkingspotObject: function () {
+        Parkingspot = {
+          GoogleMap: {
+            marker: "",
+            clickevent: ""
+          },
+          type: "myMarker",
+          actionFromServer: "",
+          name: "",
+          loc: [],
+          price: "",
+          others: "",
+          spotMax: "",
+          spotCurrent: "0",
+          time: ""
+        }
+        return Parkingspot;
+     }
+```
