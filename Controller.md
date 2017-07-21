@@ -5,9 +5,9 @@
 
 * # controller
   * [settingsCtrl](https://github.com/JanMod/MobileComputing/wiki/SettingsCtrl)
-  * listCtrl 
+  * [listCtrl](https://github.com/JanMod/MobileComputing/wiki/listCtrl)
   * [mapCtrl](https://github.com/JanMod/MobileComputing/wiki/mapCtrl)
   * [navCtrl](https://github.com/JanMod/MobileComputing/wiki/navCtrl)
-  * ParkingviewCtrl
+  * [parkingviewCtrl](https://github.com/JanMod/MobileComputing/wiki/parkingviewCtrl)
 
 
