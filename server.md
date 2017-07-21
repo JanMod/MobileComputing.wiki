@@ -1,0 +1,1 @@
+Der `server` nimmt Anweisungen vom Front-End entgegen.
