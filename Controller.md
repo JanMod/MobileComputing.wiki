@@ -6,7 +6,7 @@
 * # controller
   * [settingsCtrl](https://github.com/JanMod/MobileComputing/wiki/SettingsCtrl)
   * listCtrl 
-  * MapCtrl
+  * [mapCtrl](https://github.com/JanMod/MobileComputing/wiki/mapCtrl)
   * NavCtrl
   * ParkingviewCtrl
 
