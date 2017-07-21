@@ -103,7 +103,7 @@ $rootScope.$emit('functionname') feuert ein Event an $rootScope$on('functionname
 ```
 
 ***
-Parkplatz-Konstruktor 
+Parkplatzobjekt-Konstruktor 
 * `GoogleMap` Google Map Objekte Referenz
   * `marker` Google Map Marker Objekt
   * `clickevent` Clickevent vom jeweiligen `GoogleMapMarker` 
@@ -116,6 +116,7 @@ Parkplatz-Konstruktor
 * `spotMax` die maximale Kapazität 
 * `sporCurrent` kein Nutzen aktuell
 * `time` kein Nutzen aktuell
+
 ```ruby
   createParkingspotObject: function () {
         Parkingspot = {
