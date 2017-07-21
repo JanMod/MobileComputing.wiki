@@ -1,5 +1,5 @@
 ### Erstellen der Collection in MongoDb
-Hiermit wird in MongoDB eine `Collection` namens `myMarker` erstellt
+Hiermit wird in MongoDB eine `Collection` namens `myMarker` erstellt. Zudem wird ein Index zur Lokalisierung der `Parkplätze` hinzugefügt, um von `MongoDB Geospatial Queries` zu profitieren.
 ```ruby
 var MongoClient = require('mongodb').MongoClient;
 
