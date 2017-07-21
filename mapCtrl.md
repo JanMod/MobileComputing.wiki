@@ -12,7 +12,7 @@ module.controller('MapCtrl', function ($scope, $state, $rootScope, $cordovaGeolo
 ```
 
 ***
-$ionicModal erzeugt ein Fenster, welches beim Anklicken des `Add`-Buttons in `map.html` erzeugt wird. Zum Schließen ist das Bestätigen des Formulars notwendig. Klickt man dennoch nicht auf das Fenster, so schließt es sich.
+$ionicModal erzeugt ein Fenster, welches beim Anklicken des `Add`-Buttons in `map.html` erzeugt wird. Zum Schließen ist das Bestätigen des Formulars notwendig, klickt man dennoch nicht auf das Fenster, so schließt es sich.
 ```ruby
   $ionicModal.fromTemplateUrl('./templates/screen/addparkingspot.html', {
     scope: $scope,
