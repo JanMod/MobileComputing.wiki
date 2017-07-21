@@ -27,12 +27,31 @@ $ionicModal erzeugt ein Fenster, welches beim Anklicken des `Add`-Buttons in `ma
     $scope.modal.hide();
   };
 ```
+*** 
+Diese Funktion führt das `cordova-geolocation-plugin` aus und dient dementsprechend als Initialisierungsphase der `Google Maps API`. Die gewonnene GPS-Position wird in das `parkingspotFactory.user` gespeichert. Von da aus wird das Objekt `$scope.map` deklariert, welches die Karte auf `map.html` repräsentiert. 
+Zur Visualisierung der Umgebungssuche nach Parkplätzen, wurde ein `Google Map Circle` verwendet (!!Entspricht aktuell nicht der MongoDB-Suche!!). Ein Standard `Google Map Marker` stellt die Position des Nutzers auf der Karte dar. Das dazu erstellte `Google Map Circle` und `Google Map Marker` wird im `parkingspotFactory.user` gespeichert, wodurch der Zugriff Controllerunabhängig sein kann. 
 
-***
+`$scope.intialize()` initialisiert `Google Map DirectionsService` und `Google Map DirectionsRenderer`, wodurch die notwendige Objekte für eine Navigation von der Nutzerposition zum Parkplatz dargestellt werden.
+
+`cordovaGeolocation.watchPosition(watchOptions)` führt bei GPS-Positionsveränderungen das Event aus. Beim Feuern wird die Funktion `$scope.updateUseronMap(user)` ausgeführt, die die Position der erstellten `Google Map`(Marker,Circle) aktualisiert.
 
 ```ruby
-  $scope.map = new google.maps.Map(document.getElementById("map"), mapOptions);
-    ////Circle
+  var options = {timeout: 10000, enableHighAccuracy: true};
+   $cordovaGeolocation.getCurrentPosition(options).then(function (position) {
+    parkingspotFactory.getUser().loc[0] = position.coords.latitude;
+    parkingspotFactory.getUser().loc[1] = position.coords.longitude;
+
+    latLng = new google.maps.LatLng(position.coords.latitude, position.coords.longitude);
+    console.log(parkingspotFactory.getUser().loc);
+
+    var mapOptions = {
+      center: {lat: parkingspotFactory.getUser().loc[0], lng: parkingspotFactory.getUser().loc[1]},
+      zoom: 15,
+      mapTypeId: google.maps.MapTypeId.ROADMAP,
+      disableDefaultUI: true,
+    };
+    $scope.map = new google.maps.Map(document.getElementById("map"), mapOptions);
+
     parkingspotFactory.getUser().GoogleMap.circle = new google.maps.Circle({
       strokeColor: '#000000',
       strokeOpacity: 0.8,
@@ -42,7 +61,7 @@ $ionicModal erzeugt ein Fenster, welches beim Anklicken des `Add`-Buttons in `ma
       fillOpacity: 0.3,
       map: $scope.map,
       center: {lat: parkingspotFactory.getUser().loc[0], lng: parkingspotFactory.getUser().loc[1]},
-      radius: parkingspotFactory.getUser().mapRadius
+      radius: parseFloat(parkingspotFactory.getUser().mapRadius)
     });
 
     parkingspotFactory.getUser().GoogleMap.marker = new google.maps.Marker({
@@ -52,8 +71,6 @@ $ionicModal erzeugt ein Fenster, welches beim Anklicken des `Add`-Buttons in `ma
     });
 
     $scope.initialize();
-    $scope.updateUseronMap(parkingspotFactory.getUser());
-    //$interval($scope.loadMarker, 10000);
 
     var watchOptions = {
       timeout: 3000,
@@ -64,7 +81,6 @@ $ionicModal erzeugt ein Fenster, welches beim Anklicken des `Add`-Buttons in `ma
     watch.then(
       null,
       function (err) {
-        // error
       },
       function (position) {
         console.log("position changed");
@@ -73,8 +89,7 @@ $ionicModal erzeugt ein Fenster, welches beim Anklicken des `Add`-Buttons in `ma
         $scope.updateUseronMap(parkingspotFactory.getUser());
       });
 
-
-    $scope.showAddParkinspot = true;
+    $scope.showAddParkinspot = true; //Add-Button
   }, function (error) {
     console.log("Could not get location");
   });
