@@ -157,7 +157,7 @@ Parkplatzobjekt-Konstruktor
 ```
 
 ***
-`parkingviewCtrl` übergibt beim Entfernen die jeweilige Object_id an `deleteParkingspotDatabase`. Von `deleteParkingspotDatabase` aus wird eine `http.delete` Anfrage mit der jeweiligen _id versendet. Sendet der Server eine `response` dann ruft er mit `$rootScope.$emit` die Funktion `MapCtrl.deleteMarker` auf. In `deleteMarker` wird das Objekt von `parkingplatzMap` entfernt. Der entsprechende Marker und `Marker.clickevent` werden auch von `Google Map Api` entfernt.
+`parkingviewCtrl` übergibt beim Entfernen die jeweilige Object_id an `deleteParkingspotDatabase`. Von `deleteParkingspotDatabase` aus wird eine `http.delete` Anfrage mit der jeweiligen _id versendet. Sendet der Server eine `response` dann ruft er mit `$rootScope.$emit` die Funktion `MapCtrl.deleteMarker` auf. In `deleteMarker` wird das Objekt von `parkingplatzMap` entfernt. Der entsprechende `Google Marker` und `Marker.clickevent` werden auch von `Google Map Api` entfernt.
 ```ruby
  deleteParkingspotDatabase: function (parkingspot_id) {
         $http.delete('http://localhost:8080/deleteMarker/' + parkingspot_id).then(function successCallback(response) {
