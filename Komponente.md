@@ -10,4 +10,7 @@
   * [navCtrl](https://github.com/JanMod/MobileComputing/wiki/navCtrl)
   * [parkingviewCtrl](https://github.com/JanMod/MobileComputing/wiki/parkingviewCtrl)
 
+* # service
+  * [socketService](https://github.com/JanMod/MobileComputing/wiki/parkingspotFactory)
+
 
