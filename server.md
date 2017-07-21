@@ -3,6 +3,26 @@ Der Server nimmt insgesamt 3 Front-End Anfragen entgegen.
 1. Löschen von Parkplätzen  
 1. Das übergeben von Parkplätzen in einer bestimmten Umgebung.
 ***
+### NodeJS Module
+* `mongodb` Modul zur Verwendung von `Mongodb`
+* `cors` Modul, welches das Cross-Origin-Problem verhindert. Alternativ:
+```ruby
+ app.use(function (req, res, next) {
+        res.header("Access-Control-Allow-Origin", "*");
+        res.header("Access-Control-Allow-Headers", "*");
+        next();
+    });
+```
+* `express` Serverseitiges Webframework
+* `body-parser` Ermöglicht zugriff auf `req.body`
+```ruby
+ var parkplatzTable = db.collection("myMarker");
+    var mongodb = require('mongodb');
+    var cors = require("cors");
+    var express = require('express');
+    var bodyParser = require('body-parser'); 
+```
+***
 ### Parkplatz hinzufügen
 Das Front-End sendet über `HTTP.Post` eine Anfrage mit dem Parkplatzobjekt im `req.body`. Das `parkplatzTable`-Object fügt mit `insertOne` das gesendete Objekt zur MongoDB-Datenbank. Ist das Hinzufügen erfolgreich, so wird mit `res.send(result.insertId)' die Bestätigung gesendet. `result.insertId` ist das Ergebnis vom Hinzufügen in die Datenbank. Die einzigartige Id in MongoDb agiert bei einer `Query`-Anfrage als Suchkriterium.
 ```ruby
