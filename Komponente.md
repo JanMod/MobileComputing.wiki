@@ -11,6 +11,6 @@
   * [parkingviewCtrl](https://github.com/JanMod/MobileComputing/wiki/parkingviewCtrl)
 
 * # service
-  * [socketService](https://github.com/JanMod/MobileComputing/wiki/parkingspotFactory)
+  * [socketService](https://github.com/JanMod/MobileComputing/wiki/socketService)
 
 
