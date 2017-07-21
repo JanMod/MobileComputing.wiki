@@ -204,6 +204,8 @@ Fängt die von `parkingspotFactory` mit Parametern abgefeurten `$emit` auf.
 ```
 ***
 Nutzt das `Google directionsService` zur Berechnung der Navigation von der Userposition zum gewählten Parkplatz. Die Route wird in `$scope.googlemapRoute` gespeichert, um auch die Navigation wiederum von `$scope.map` zu entfernen.
+
+Zusätzlich wird diese Funktion von `ParkingViewCtrl` über `parkingspotFactory` ausgeführt, wodurch ein `$stage.go('main.map')` zu `map.html` navigiert.
 ```ruby
   $scope.calcRoute = function (parkingspot) {
     var request = {
