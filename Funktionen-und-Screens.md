@@ -38,3 +38,9 @@ Wieder hat man die Option die Liste oder Google Map zum Auswählen eines Parkpla
 [[https://github.com/JanMod/MobileComputing/blob/master/wiki/radiuschange.gif|alt=listnavi]]
 
 Im Beispiel ist der Suchradius auf 1 km eingestellt. Um dies zu ändern wählt man den Einstellungen-Screen und ändert mit einem Slider den Wert zur Suche. Durch das erhöhen des Wertes, werden weitere Parkplätze gefunden, die im neueingestellten Suchradius gefunden werden.
+
+***
+## GPS-Änderungen
+[[https://github.com/JanMod/MobileComputing/blob/master/wiki/gpssimulation.gif|alt=gps]]
+
+Bei einer Änderung der GPS-Daten, sendet die App an den Server eine Anfrage mit der Position. Der Server sucht anhand der GPS-Koordinate inkl. Suchradius nach Parkplätzen. Mit einem Algorithmus kann Server dann entscheiden, ob der Parkplatz neuhinzugefügt oder gelöscht werden muss.
