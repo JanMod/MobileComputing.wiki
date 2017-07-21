@@ -8,6 +8,7 @@ Die Ionic-App verfügt über 3 Tabs
 1. Google Map View (aktuelles Screen)
    * Darunter bietet die Map-Ansicht das Hinzufügen von neuen Parkplätzen
    * Parkplätze sind anklickbar und führen zur einer detaillierten Ansicht.
+   * Der Kreis stellt den eingestellten Suchradius dar. (Nicht äquivalent zur MongoDB-Suche)
 2. Listenansicht der Parkplätze
    * Parkplätze sind anklickbar und führen zur einer detaillierten Ansicht.
 3. Nutzereinstellungen
