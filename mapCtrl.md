@@ -12,6 +12,7 @@ module.controller('MapCtrl', function ($scope, $state, $rootScope, $cordovaGeolo
 ```
 
 ***
+### Popup-Formular
 $ionicModal erzeugt ein Fenster, welches beim Anklicken des `Add`-Buttons in `map.html` erzeugt wird. Zum Schließen ist das Bestätigen des Formulars notwendig, klickt man dennoch nicht auf das Fenster, so schließt es sich.
 ```ruby
   $ionicModal.fromTemplateUrl('./templates/screen/addparkingspot.html', {
@@ -28,6 +29,7 @@ $ionicModal erzeugt ein Fenster, welches beim Anklicken des `Add`-Buttons in `ma
   };
 ```
 *** 
+### Deklaration von `Google Maps`-Objekten
 Diese Funktion führt das `cordova-geolocation-plugin` aus und dient dementsprechend als Initialisierungsphase der `Google Maps API`. Die gewonnene GPS-Position wird in das `parkingspotFactory.user` gespeichert. Von da aus wird das Objekt `$scope.map` deklariert, welches die Karte auf `map.html` repräsentiert. 
 Zur Visualisierung der Umgebungssuche nach Parkplätzen, wurde ein `Google Map Circle` verwendet (!!Entspricht aktuell nicht der MongoDB-Suche!!). Ein Standard `Google Map Marker` stellt die Position des Nutzers auf der Karte dar. Das dazu erstellte `Google Map Circle` und `Google Map Marker` wird im `parkingspotFactory.user` gespeichert, wodurch der Zugriff Controllerunabhängig sein kann. 
 
@@ -95,6 +97,7 @@ Zur Visualisierung der Umgebungssuche nach Parkplätzen, wurde ein `Google Map C
   });
 ```
 ***
+### `Google Maps` Update bei GPS-Veränderungen.
 Aktualisiert bei GPS-Veränderung die Position der erstellten `Google Maps`-Objekte 
 ```ruby
   $scope.updateUseronMap = function (user) {
@@ -106,9 +109,7 @@ Aktualisiert bei GPS-Veränderung die Position der erstellten `Google Maps`-Obje
   }
 ```
 ***
-
-
- ***
+### Neuer Parkplatz
 `addParkingSlot` erstellt zunächst ein lokales Parkplatz-Objekt, welches auf der Karte entsprechend visualisiert ist. `addingParkingspot` verfügt über ein `Google Map Click Event`, womit beim Klicken auf der Karte die Position des Parkplatz-Objekts zur Klick-Position geändert wird. 
 
 Wichtig ist, dass dieses Objekt aktuell sich nicht auf der Datenbank befindet, sondern nur im `$scope.mapCtrl`.
@@ -135,6 +136,7 @@ Wichtig ist, dass dieses Objekt aktuell sich nicht auf der Datenbank befindet, s
   }
 ```
 ***
+### Parkplatz zum Server hinzufügen
 Beim Bestätigen des `addparkingspot.html`-Formulars wird `parkingspotFactory.addParkingspotDatabse` zum Versenden des neu erstellten Parkplatzes ausgeführt, welches den Server das Objekt übergibt. Ist die Übergabe erfolgreich, dann werden über `parkingspotFactory.addParkingspotDatabse` die Funktionen 'addMarker' und 'closeAdding' ausgeführt. 
 ```ruby
 $scope.addParkplatz = function () {
@@ -142,6 +144,7 @@ $scope.addParkplatz = function () {
   }
 ```
 ***
+###Schließen von 'addParkingSlot' Objekten
 Die zur Erstellung eines Parkplatzes benötigten Objekte/Variablen werden hiermit entfernt.
 ```ruby
  $scope.closeAdding = function () {
@@ -155,6 +158,7 @@ Die zur Erstellung eines Parkplatzes benötigten Objekte/Variablen werden hiermi
 ```
 
 ***
+### Parkplatz löschen
 `parkingspotFactory` führt diese Funktion aus, wenn ein Parkplatz gelöscht werden soll. Dabei wird in `parkingspotFactory.getParking_Map().get(parkingspot_id)` das jeweilige Parkplatz angesprochen welches gelöscht werden soll. `Google Maps`-Objekte werden von der `map` entfernt. Zuletzt löscht die Funktion aus der `ParkplatzMap` den Parkplatz
 
 ```ruby
@@ -168,6 +172,7 @@ Die zur Erstellung eines Parkplatzes benötigten Objekte/Variablen werden hiermi
   }
 ```
 ***
+###`Google Maps`-Navigation
 `$scope.intialize()` initialisiert `Google Map DirectionsService` und `Google Map DirectionsRenderer`, wodurch die notwendige Objekte für eine Navigation von der Nutzerposition zum Parkplatz dargestellt werden.
 ```ruby
   $scope.initialize = function () {
