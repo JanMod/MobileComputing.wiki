@@ -94,3 +94,129 @@ Zur Visualisierung der Umgebungssuche nach Parkplätzen, wurde ein `Google Map C
     console.log("Could not get location");
   });
 ```
+***
+Aktualisiert bei GPS-Veränderung die Position der erstellten `Google Maps`-Objekte 
+```ruby
+  $scope.updateUseronMap = function (user) {
+    user.GoogleMap.marker.setPosition({lat: user.loc[0], lng: user.loc[1]});
+    user.GoogleMap.circle.setCenter({lat: user.loc[0], lng: user.loc[1]});
+    $scope.map.panTo({lat: user.loc[0], lng: user.loc[1]});
+    user.GoogleMap.circle.setRadius(parseFloat(user.mapRadius));
+    parkingspotFactory.getMarkerFromRegion();
+  }
+```
+***
+
+
+ ***
+`addParkingSlot` erstellt zunächst ein lokales Parkplatz-Objekt, welches auf der Karte entsprechend visualisiert ist. `addingParkingspot` verfügt über ein `Google Map Click Event`, womit beim Klicken auf der Karte die Position des Parkplatz-Objekts zur Klick-Position geändert wird. 
+
+Wichtig ist, dass dieses Objekt aktuell sich nicht auf der Datenbank befindet, sondern nur im `$scope.mapCtrl`.
+
+```ruby
+ $scope.addParkingSlot = function () {
+    $scope.addingParkingspot = parkingspotFactory.createParkingspotObject(); //Konstruktor
+    $scope.addingParkingspot.GoogleMap.marker = new google.maps.Marker({
+      map: $scope.map,
+      animation: google.maps.Animation.DROP,
+      icon: "./icons/addparking.png"
+    });
+    $scope.showFooter = true; // Footer hinzugefügt
+    $scope.showAddParkinspot = false; // Add Button entfernt
+    $scope.showButtonNext = true; // 
+
+
+    $scope.addingParkingspot.GoogleMap.clickevent = google.maps.event.addListener($scope.map, "click", function (event) {
+      $scope.showButtonNext = true; // Zu ändern
+      $scope.addingParkingspot.loc[0] = event.latLng.lat();
+      $scope.addingParkingspot.loc[1] = event.latLng.lng();
+      $scope.addingParkingspot.GoogleMap.marker.setPosition(event.latLng);
+    })
+  }
+```
+***
+Beim Bestätigen des `addparkingspot.html`-Formulars wird `parkingspotFactory.addParkingspotDatabse` zum Versenden des neu erstellten Parkplatzes ausgeführt, welches den Server das Objekt übergibt. Ist die Übergabe erfolgreich, dann werden über `parkingspotFactory.addParkingspotDatabse` die Funktionen 'addMarker' und 'closeAdding' ausgeführt. 
+```ruby
+$scope.addParkplatz = function () {
+    parkingspotFactory.addParkingspotDatabse($scope.addingParkingspot, $scope.addMarker, $scope.closeAdding)
+  }
+```
+***
+Die zur Erstellung eines Parkplatzes benötigten Objekte/Variablen werden hiermit entfernt.
+```ruby
+ $scope.closeAdding = function () {
+    $scope.closeModal();
+    $scope.showAddParkinspot = true;
+    google.maps.event.removeListener($scope.addingParkingspot.GoogleMap.clickevent);
+    $scope.showFooter = false;
+    $scope.addingParkingspot.GoogleMap.marker.setMap(null);// löscht den previewMarker von der map;
+    $scope.addingParkingspot = null;
+  }
+```
+
+***
+`parkingspotFactory` führt diese Funktion aus, wenn ein Parkplatz gelöscht werden soll. Dabei wird in `parkingspotFactory.getParking_Map().get(parkingspot_id)` das jeweilige Parkplatz angesprochen welches gelöscht werden soll. `Google Maps`-Objekte werden von der `map` entfernt. Zuletzt löscht die Funktion aus der `ParkplatzMap` den Parkplatz
+
+```ruby
+  $scope.deleteParkingspot = function (parkingspot_id) {
+    var parkingspot = parkingspotFactory.getParking_Map().get(parkingspot_id);
+    if (parkingspot) {
+      parkingspot.GoogleMap.marker.setMap(null);
+      google.maps.event.removeListener(parkingspot.GoogleMap.clickevent);
+      parkingspotFactory.getParking_Map().delete(parkingspot_id);
+    }
+  }
+```
+***
+`$scope.intialize()` initialisiert `Google Map DirectionsService` und `Google Map DirectionsRenderer`, wodurch die notwendige Objekte für eine Navigation von der Nutzerposition zum Parkplatz dargestellt werden.
+```ruby
+  $scope.initialize = function () {
+    {
+      $scope.directionsService = new google.maps.DirectionsService();
+      $scope.directionsDisplay = new google.maps.DirectionsRenderer({preserveViewport: true});
+      $scope.directionsDisplay.setMap($scope.map);
+    }
+  }
+```
+***
+Fängt die von `parkingspotFactory` mit Parametern abgefeurten `$emit` auf.
+```ruby
+  $rootScope.$on('eventCalcRoute', function (event, parkingspot) {
+    $scope.calcRoute(parkingspot);
+  })
+
+  $rootScope.$on('addMarker', function (event, parkingspot) {
+    $scope.addMarker(parkingspot);
+  })
+
+  $rootScope.$on('deleteMarker', function (event, parkingspot_id) {
+    $scope.deleteParkingspot(parkingspot_id);
+  })
+
+  $rootScope.$on('updateUseronMap', function (event, user) {
+    $scope.updateUseronMap(user);
+  })
+```
+***
+Nutzt das `Google directionsService` zur Berechnung der Navigation von der Userposition zum gewählten Parkplatz. Die Route wird in `$scope.googlemapRoute` gespeichert, um auch die Navigation wiederum von `$scope.map` zu entfernen.
+```ruby
+  $scope.calcRoute = function (parkingspot) {
+    var request = {
+      origin: {lat: parkingspotFactory.getUser().loc[0], lng: parkingspotFactory.getUser().loc[1]},
+      destination: new google.maps.LatLng(parkingspot.data.loc[0], parkingspot.data.loc[1]),
+      travelMode: 'DRIVING'
+    }
+    $scope.googlemapRoute = $scope.directionsService.route(request, function (result, status) {
+      if (status == 'OK') {
+        $scope.showNavigation = true;
+        $scope.showAddParkinspot = false;
+        $scope.directionsDisplay.setMap($scope.map);
+        $scope.directionsDisplay.setDirections(result);
+        $state.go('main.map');
+      }
+      else {
+        console.log(status);
+      }
+    })
+  }
+```
