@@ -6,7 +6,11 @@ Hier werden die Funktionen der Applikation und deren entsprechenden Screens vorg
 
 Die Ionic-App verfügt über 3 Tabs
 1. Google Map View (aktuelles Screen)
+  * Darunter bietet die Map-Ansicht das Hinzufügen von neuen Parkplätzen
+  * Parkplätze sind anklickbar und führen zur einer detaillierten Ansicht.
 1. Listenansicht der Parkplätze
+  * Parkplätze sind anklickbar und führen zur einer detaillierten Ansicht.
 1. Nutzereinstellungen
+  * Suchradius umstellbar
 
 [[https://github.com/JanMod/MobileComputing/blob/master/wiki/deleting.gif|alt=octocat]]
