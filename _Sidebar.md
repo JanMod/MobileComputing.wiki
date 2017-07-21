@@ -1,6 +1,6 @@
 **Dokumentation**
-Funktionen
 ***
+* Funktionen
 
 **Front-End**
 * Installation
