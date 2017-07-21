@@ -1,1 +1,3 @@
-### Welcome to the MobileComputing wiki!
+### Zusammenfassung
+
+Es sollte im Modul „Mobile Computing“ eine Applikation erstellt werden, die es erlaubt Parkplätze in der Umgebung zu finden, erstellen und zu löschen. Das Front-End wurde mit dem Open-Source-Framework Ionic 2.1.18 erstellt und ist dementsprechend auf iOS- und Android-Geräten verfügbar. Zur Visualisierung der Parkplätze, welche der Server sendet, wurde die Google Maps Javascript API verwendet. Unteranderem bietet die App eine Listenansicht der Parkplätze, die nach einer berechneten Distanz von der aktuellen Nutzer Position sortiert ist. Der Server ist mit dem Express.js serverseitigen Webframework erstellt worden, welches auf der Javascript Plattform Node.js basiert.
