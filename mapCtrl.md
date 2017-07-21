@@ -172,7 +172,7 @@ Die zur Erstellung eines Parkplatzes benötigten Objekte/Variablen werden hiermi
   }
 ```
 ***
-###`Google Maps`-Navigation
+### `Google Maps`-Navigation
 `$scope.intialize()` initialisiert `Google Map DirectionsService` und `Google Map DirectionsRenderer`, wodurch die notwendige Objekte für eine Navigation von der Nutzerposition zum Parkplatz dargestellt werden.
 ```ruby
   $scope.initialize = function () {
