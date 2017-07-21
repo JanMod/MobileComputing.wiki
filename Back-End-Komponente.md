@@ -1,4 +1,4 @@
 * # NodeJS
-  * [createTable.js](https://github.com/JanMod/MobileComputing/wiki/parkingspotFactory)
-  * [removeItemsFromCollection.js](https://github.com/JanMod/MobileComputing/wiki/parkingspotFactory)
-  * [server.js](https://github.com/JanMod/MobileComputing/wiki/parkingspotFactory)
+  * [createTable.js](https://github.com/JanMod/MobileComputing/wiki/createTable)
+  * [removeItemsFromCollection.js](https://github.com/JanMod/MobileComputing/wiki/removeItemsFromCollection)
+  * [server.js](https://github.com/JanMod/MobileComputing/wiki/server)
