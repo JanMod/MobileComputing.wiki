@@ -1,1 +1,1 @@
-a
+![](http://www.giphy.com/gifs/xTkcEAwhUObFcRMpDq)a
