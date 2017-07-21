@@ -8,4 +8,5 @@ Die Ionic-App verfügt über 3 Tabs
 1. Google Map View (aktuelles Screen)
 1. Listenansicht der Parkplätze
 1. Nutzereinstellungen
+
 [[https://github.com/JanMod/MobileComputing/blob/master/wiki/deleting.gif|alt=octocat]]
