@@ -1,5 +1,5 @@
 Da ein Angular Factory ein Singleton ist, bietet es sich an alle Objekte in einer Factory abzuspeichern.
-`parkingspotFactory` beinhaltet alle `http`-Anfragen zum Server, dadurch werden Objektveränderung und Controller-Funktionen auf dieser Factory ausgeführt. Zusätzlich dient die Factory als eine Schnittstellen zur Kommunikation zwischen Controllern.
+`parkingspotFactory` beinhaltet alle `http`-Anfragen zum Server, dadurch werden Objektveränderung und Controller-Funktionen auf dieser Factory ausgeführt. Zusätzlich dient die Factory als eine Schnittstelle zur Kommunikation zwischen Controllern.
 
 ***
 
