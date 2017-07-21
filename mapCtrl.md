@@ -144,7 +144,7 @@ $scope.addParkplatz = function () {
   }
 ```
 ***
-###Schließen von 'addParkingSlot' Objekten
+### Schließen von 'addParkingSlot' Objekten
 Die zur Erstellung eines Parkplatzes benötigten Objekte/Variablen werden hiermit entfernt.
 ```ruby
  $scope.closeAdding = function () {
